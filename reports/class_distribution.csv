@@ -1,0 +1,3 @@
+class_value,class_label,count,percent
+0,not_fraud,1997256,99.8628
+1,fraud,2744,0.1372

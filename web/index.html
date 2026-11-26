@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="Local fraud-risk review and transaction explainability research portal.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sentinel">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <title>Sentinel — Fraud Intelligence Platform</title>
+  <link rel="stylesheet" href="/static/styles.css?v=18">
+  <link rel="stylesheet" href="/static/live.css">
+  <link rel="stylesheet" href="/static/view-mode.css?v=18">
+  <link rel="stylesheet" href="/static/readability.css?v=18">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="Sentinel home">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.7 11.8-11 14C9.7 26.8 5 22 5 15V7l11-4Z"/><path d="m11 16 3.2 3.2L21.5 12"/></svg></span>
+      <span class="brand-name">sentinel<span>RISK INTELLIGENCE</span></span>
+    </a>
+    <div class="workspace-switch"><span class="workspace-icon">R</span><span>Risk operations<small>Research workspace</small></span><span class="chevron">⌄</span></div>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav class="nav-list" aria-label="Main navigation">
+      <button class="nav-link active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+      <button class="nav-link" data-page="transactions"><span class="nav-icon">⇄</span>Transactions</button>
+      <button class="nav-link" data-page="alerts"><span class="nav-icon">⚑</span>Alerts<span class="nav-count" id="nav-alert-count">0</span></button>
+      <button class="nav-link" data-page="cases"><span class="nav-icon">▤</span>Investigations</button>
+    </nav>
+    <p class="nav-caption">INTELLIGENCE</p>
+    <nav class="nav-list" aria-label="Intelligence navigation">
+      <button class="nav-link" data-page="explain"><span class="nav-icon">✳</span>Explainability</button>
+      <button class="nav-link" data-page="agent-lab"><span class="nav-icon">⌘</span>Agent Lab</button>
+      <button class="nav-link" data-page="assistant"><span class="nav-icon">⌕</span>AI investigator</button>
+      <button class="nav-link" data-page="model"><span class="nav-icon">⌁</span>Model performance</button>
+      <button class="nav-link" data-page="reports"><span class="nav-icon">▧</span>Reports</button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <button class="nav-link settings-link" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+    <div class="sidebar-foot"><span class="live-dot"></span><span>Local scoring API<small>Demo feed is synthetic</small></span><span class="secure-icon">⌑</span></div>
+    <div class="profile"><span class="avatar">RA</span><span>Risk analyst<small>Local session</small></span><span class="chevron">•••</span></div>
+  </aside>
+  <main class="main-shell">
+    <header class="topbar">
+      <div class="topbar-left"><button class="icon-button menu-toggle" data-action="toggle-menu" aria-label="Open navigation" aria-expanded="false">☰</button><div class="crumb"><span>Sentinel</span><span class="crumb-slash">/</span><strong id="page-crumb">Overview</strong></div></div>
+      <div class="topbar-actions">
+        <span class="service-indicator" id="api-status"><i></i>Connecting…</span>
+        <button class="button secondary install-button hidden" id="install-app">Install app</button>
+        <button class="button secondary view-mode-button" id="view-mode-button" data-action="choose-view">Choose view</button>
+        <button class="icon-button" data-action="configure-key" title="Configure API key" aria-label="Configure API key">⚿</button>
+        <button class="icon-button" id="refresh" title="Refresh data" aria-label="Refresh data">↻</button>
+        <button class="help-button" data-page="settings">Help & setup</button>
+        <span class="avatar top-avatar">RA</span>
+      </div>
+    </header>
+    <section class="research-banner"><span class="banner-icon">!</span><div><strong>Research environment</strong><span id="research-warning">Loading the active model evaluation. Signals are for investigation only — never proof of fraud or production decisions.</span></div><button id="dismiss-banner" aria-label="Dismiss notice">×</button></section>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <div id="page-content" class="page-content" tabindex="-1"></div>
+    <footer class="app-footer"><span>Sentinel Fraud Intelligence</span><span>Research prototype <i>·</i> Local data store <i>·</i> Human review required</span></footer>
+  </main>
+  <dialog id="view-picker" class="view-picker">
+    <div class="view-picker-content">
+      <span class="eyebrow">SENTINEL WORKSPACE</span>
+      <h1>Choose how to view the portal</h1>
+      <p>Your choice sets the preferred layout on this device. The portal still adapts to your actual screen size.</p>
+      <div class="view-choice-grid">
+        <button class="view-choice" type="button" data-view-choice="desktop">
+          <span class="view-choice-icon" aria-hidden="true">▰</span>
+          <strong>Desktop web</strong>
+          <small>Wide dashboard with full navigation and side-by-side panels.</small>
+        </button>
+        <button class="view-choice" type="button" data-view-choice="mobile">
+          <span class="view-choice-icon" aria-hidden="true">▯</span>
+          <strong>Mobile web</strong>
+          <small>Compact, phone-width portal with collapsible navigation.</small>
+        </button>
+      </div>
+      <button class="text-link view-auto-choice" type="button" data-view-choice="auto">Use device default</button>
+      <small class="view-picker-note">Change this preference any time from the top bar.</small>
+    </div>
+  </dialog>
+  <dialog id="key-dialog" class="key-dialog">
+    <form id="key-form">
+      <div class="panel-heading"><div><span class="eyebrow">LOCAL ACCESS</span><h2>Configure API key</h2><p>Stored only in this browser tab’s session storage.</p></div><button class="icon-button" type="button" data-action="close-key-dialog" aria-label="Close">×</button></div>
+      <label>API key<input name="api_key" type="password" autocomplete="off" placeholder="Leave blank to clear the session key"></label>
+      <div class="dialog-actions"><button class="button secondary" type="button" data-action="close-key-dialog">Cancel</button><button class="button primary" type="submit">Save key</button></div>
+    </form>
+  </dialog>
+  <script src="/static/app.js?v=18" defer></script>
+</body>
+</html>

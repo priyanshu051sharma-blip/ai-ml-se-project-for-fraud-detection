@@ -1,0 +1,4 @@
+category,column,finding,count
+feature_handling,nameOrig,Account identifier; do not treat as an ordinary numerical quantity.,
+feature_handling,nameDest,Account identifier; do not treat as an ordinary numerical quantity.,
+potential_target_leakage,isFlaggedFraud,Exclude from the primary model: it is a fraud flag that may encode a rule or information closely tied to the target; verify its provenance.,

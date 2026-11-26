@@ -1,0 +1,36 @@
+# Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+
+# Downloaded and processed datasets
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model and experiment artifacts
+models/*
+!models/.gitkeep
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary files and local logs
+*.tmp
+*.temp
+*.log
+logs/
+
+# Notebook runtime state
+.ipynb_checkpoints/

@@ -1,0 +1,254 @@
+body {
+  font-size: 15px;
+}
+
+.agent-workflow {
+  margin-top: 16px;
+}
+
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+.agent-result {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.agent-result .badge {
+  white-space: normal;
+  text-align: center;
+}
+
+.agent-result h4,
+.agent-workflow h4 {
+  margin: 12px 0 6px;
+}
+
+.agent-citation {
+  margin: 10px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+.agent-result ul,
+.agent-workflow ol {
+  padding-left: 20px;
+}
+
+@media (max-width: 480px) {
+  .agent-workflow .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.agent-lab-panel {
+  border-top: 3px solid var(--blue);
+}
+
+.agent-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.agent-flow-step {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 122px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--green);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.agent-flow-step span {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.agent-flow-step strong {
+  overflow-wrap: anywhere;
+}
+
+.agent-flow-step small {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.agent-lab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.agent-lab-empty {
+  border-left: 3px solid var(--amber);
+}
+
+.nav-link,
+.workspace-switch,
+.sidebar-foot,
+.profile,
+.crumb,
+.service-indicator,
+.button,
+.help-button,
+.icon-button,
+.page-heading p,
+.metric-top,
+.metric-card small,
+.panel-heading p,
+.eyebrow,
+.muted,
+.text-link,
+.table-meta,
+.badge,
+.app-footer,
+.research-banner div,
+.field,
+.search-field,
+.filter-bar label,
+.stack-form label,
+.form-grid label,
+.live-controls label,
+.live-controls .muted,
+.fuzzy-result,
+.fuzzy-result small,
+.chat-message {
+  font-size: 13px;
+}
+
+.nav-link {
+  min-height: 40px;
+}
+
+.page-heading h1 {
+  font-size: 28px;
+}
+
+.panel-heading h2 {
+  font-size: 17px;
+}
+
+.metric-top {
+  letter-spacing: 0.35px;
+}
+
+.metric-card strong {
+  font-size: 27px;
+}
+
+.metric-card,
+.panel {
+  padding: 18px;
+}
+
+.research-banner div {
+  line-height: 1.6;
+}
+
+.table-wrap table {
+  font-size: 13px;
+}
+
+.info-item,
+.evidence-card,
+.bar-item,
+.contribution,
+.case-detail,
+.note {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.evidence-card p,
+.evidence-card li,
+.evidence-card strong,
+.info-item span,
+.info-item strong {
+  font-size: 13px;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 11px 10px;
+}
+
+.field,
+.search-field,
+.stack-form input,
+.stack-form textarea,
+.stack-form select,
+.form-grid input,
+.form-grid select {
+  min-height: 42px;
+}
+
+.assistant-thread {
+  display: grid;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.chat-message {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 13px 15px;
+  background: #f8fafd;
+  line-height: 1.6;
+}
+
+.chat-message.user {
+  background: #edf3ff;
+  border-color: #dce7fa;
+}
+
+.chat-message strong {
+  color: #314965;
+}
+
+.chat-message p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+.alert-stop {
+  border-color: #f0d5a2;
+  background: #fffaf0;
+}
+
+.view-mode-button {
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .page-heading h1 {
+    font-size: 23px;
+  }
+
+  .metric-card,
+  .panel {
+    padding: 14px;
+  }
+
+  .table-wrap th,
+  .table-wrap td {
+    padding: 9px 8px;
+  }
+}

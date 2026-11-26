@@ -1,0 +1,10 @@
+metric,value
+rows,2000000
+columns,11
+column_names,"[""step"", ""type"", ""amount"", ""nameOrig"", ""oldbalanceOrg"", ""newbalanceOrig"", ""nameDest"", ""oldbalanceDest"", ""newbalanceDest"", ""isFraud"", ""isFlaggedFraud""]"
+column_data_types,"{""step"": ""int64"", ""type"": ""object"", ""amount"": ""float64"", ""nameOrig"": ""object"", ""oldbalanceOrg"": ""float64"", ""newbalanceOrig"": ""float64"", ""nameDest"": ""object"", ""oldbalanceDest"": ""float64"", ""newbalanceDest"": ""float64"", ""isFraud"": ""int64"", ""isFlaggedFraud"": ""int64""}"
+duplicate_rows,0
+fraud_count,2744
+non_fraud_count,1997256
+fraud_percent,0.1372
+transaction_type_distribution,"{""CASH_OUT"": 702459, ""PAYMENT"": 676869, ""CASH_IN"": 439486, ""TRANSFER"": 167920, ""DEBIT"": 13266}"

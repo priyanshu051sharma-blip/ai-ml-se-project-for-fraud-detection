@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn==1.7.2
+lightgbm
+xgboost
+shap
+matplotlib
+seaborn
+datasets
+pyarrow
+joblib
+pytest
+fastapi
+uvicorn[standard]
+requests

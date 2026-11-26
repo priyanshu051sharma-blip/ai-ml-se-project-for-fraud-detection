@@ -1,0 +1,156 @@
+{
+  "model_version": "fraud-20261124T034512Z",
+  "model_type": "LogisticRegression (sqrt inverse-frequency weighting)",
+  "trained_at_utc": "2026-11-24T03:45:12.561474+00:00",
+  "dataset": "fraud_sample_2m_fresh.parquet",
+  "dataset_rows": 2000000,
+  "dataset_fraud_count": 2744,
+  "sampling_strategy": "round-robin across source shards",
+  "source_shard_count": 14,
+  "sample_manifest": "fraud_sample_2m_fresh.parquet.manifest.json",
+  "publisher_stated_full_dataset_rows": 21000000,
+  "dataset_sample_fraction_percent": 9.523809523809524,
+  "dataset_characterization": "Publisher describes this as a fully synthetic dataset. This evaluation is not validation on real financial transactions.",
+  "split_strategy": "chronological by step: 70% train, 15% validation, 15% test",
+  "partition_rows": {
+    "train": 1400220,
+    "validation": 300665,
+    "test": 299115
+  },
+  "partition_fraud_counts": {
+    "train": 1921,
+    "validation": 408,
+    "test": 415
+  },
+  "class_distribution": {
+    "train": {
+      "fraud": 1921,
+      "non_fraud": 1398299,
+      "fraud_percent": 0.13719272685720815
+    },
+    "validation": {
+      "fraud": 408,
+      "non_fraud": 300257,
+      "fraud_percent": 0.13569920010643075
+    },
+    "test": {
+      "fraud": 415,
+      "non_fraud": 298700,
+      "fraud_percent": 0.13874262407435267
+    }
+  },
+  "features": [
+    "step",
+    "type",
+    "amount",
+    "oldbalanceOrg",
+    "oldbalanceDest"
+  ],
+  "explanation_reference": {
+    "step": 148.0,
+    "type": "CASH_OUT",
+    "amount": 81700.18,
+    "oldbalanceOrg": 216464.2,
+    "oldbalanceDest": 1016336.25
+  },
+  "candidate_validation_results": [
+    {
+      "model_type": "LogisticRegression (unweighted baseline)",
+      "validation_pr_auc": 0.001618044290901741,
+      "imbalance_strategy": "unweighted baseline",
+      "training_augmentation": null
+    },
+    {
+      "model_type": "LogisticRegression (sqrt inverse-frequency weighting)",
+      "validation_pr_auc": 0.0016254341678374608,
+      "imbalance_strategy": "sqrt inverse-frequency weighting",
+      "training_augmentation": null
+    },
+    {
+      "model_type": "LogisticRegression (balanced inverse-frequency weighting)",
+      "validation_pr_auc": 0.0016217246239055045,
+      "imbalance_strategy": "balanced inverse-frequency weighting",
+      "training_augmentation": null
+    },
+    {
+      "model_type": "LogisticRegression (train-only jittered fraud augmentation 1:20)",
+      "validation_pr_auc": 0.0015711721743965985,
+      "imbalance_strategy": "no class weights; train-only jittered fraud augmentation to 1:20",
+      "training_augmentation": {
+        "maximum_negative_to_positive_ratio": 20,
+        "generated_fraud_rows": 67994,
+        "seed": 42,
+        "method": "2% multiplicative log-normal jitter on nonnegative amount and pre-transaction balances, applied only to training fraud rows"
+      }
+    },
+    {
+      "model_type": "LogisticRegression (train-only jittered fraud augmentation 1:10)",
+      "validation_pr_auc": 0.0016139579836633158,
+      "imbalance_strategy": "no class weights; train-only jittered fraud augmentation to 1:10",
+      "training_augmentation": {
+        "maximum_negative_to_positive_ratio": 10,
+        "generated_fraud_rows": 137909,
+        "seed": 42,
+        "method": "2% multiplicative log-normal jitter on nonnegative amount and pre-transaction balances, applied only to training fraud rows"
+      }
+    },
+    {
+      "model_type": "XGBoost",
+      "validation_pr_auc": 0.0014204651793320727,
+      "imbalance_strategy": "balanced inverse-frequency weighting",
+      "training_augmentation": null
+    },
+    {
+      "model_type": "HistGradientBoosting",
+      "validation_pr_auc": 0.001271745971720399,
+      "imbalance_strategy": "balanced inverse-frequency weighting",
+      "training_augmentation": null
+    }
+  ],
+  "feature_importance": null,
+  "excluded_columns": [
+    "nameOrig",
+    "nameDest",
+    "newbalanceOrg",
+    "newbalanceDest",
+    "isFlaggedFraud"
+  ],
+  "feature_policy": "Account IDs are excluded; isFlaggedFraud and post-transaction balances are excluded to reduce leakage. Derived features use pre-transaction balances.",
+  "imbalance_strategy": "sqrt inverse-frequency weighting",
+  "training_augmentation": {
+    "method": "none; class weighting only",
+    "generated_fraud_rows": 0,
+    "seed": null
+  },
+  "imbalance_strategy_selection": "Selected among unweighted, square-root and balanced inverse-frequency Logistic Regression, two training-only jittered fraud augmentation ratios, and tuned class-weighted gradient-boosted models using validation PR-AUC. Validation and test rows were not augmented.",
+  "threshold_selection": {
+    "metric": "precision with validation recall floor >= 2%",
+    "validation_f1": 0.006691449814126394,
+    "validation_threshold": 0.039293327816465516,
+    "f1_threshold": 0.039293327816465516,
+    "validation_precision": 0.0036202735317779565,
+    "validation_precision_recall": 0.04411764705882353,
+    "selected_model_validation_pr_auc": 0.0016254341678374608,
+    "selection_rule": "Highest validation PR-AUC among Logistic Regression class-weight and training-augmentation variants, XGBoost, and HistGradientBoosting"
+  },
+  "test_metrics": {
+    "threshold": 0.039293327816465516,
+    "accuracy": 0.9926583421092222,
+    "balanced_accuracy": 0.5054407654051088,
+    "matthews_correlation": 0.005244298063975941,
+    "precision": 0.0038997214484679664,
+    "recall": 0.016867469879518072,
+    "f1": 0.006334841628959276,
+    "pr_auc": 0.0014994186935476917,
+    "fraud_prevalence_baseline_pr_auc": 0.0013874262407435267,
+    "pr_auc_lift_over_prevalence": 1.0807195723385972,
+    "roc_auc": 0.5105100253709851,
+    "false_positive_rate": 0.005985939069300302,
+    "false_negative_rate": 0.983132530120482,
+    "true_negative": 296912,
+    "false_positive": 1788,
+    "false_negative": 408,
+    "true_positive": 7
+  },
+  "sample_size_warning": "Trained on 2,000,000 of the publisher-stated 21,000,000 synthetic rows; test contains 415 fraud examples. Results are not validation on real financial transactions and may not generalize."
+}
